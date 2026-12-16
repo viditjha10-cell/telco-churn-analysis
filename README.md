@@ -1,6 +1,6 @@
 # Telco Customer Churn Analysis
 
-An analysis of customer churn for a telecom company, using SQL in Databricks and a Power BI dashboard.
+An analysis of customer churn for a telecom company, using SQL in Databricks, Python data prep, and a Power BI dashboard.
 
 ## Business problem
 
@@ -24,18 +24,37 @@ Source: https://www.kaggle.com/datasets/blastchar/telco-customer-churn
 
 ![Telco Customer Churn Dashboard](images/dashboard.png)
 
-## Repository contents
+## Data cleaning & transformation
 
-- `telco_customer_churn.dbquery.ipynb`: SQL analysis notebook and view creation queries (Databricks SQL)
-- `telco_powerbi.py`: Data preparation script for the Power BI view
-- `images/dashboard.png`: Screenshot of the Power BI dashboard
+- **Data types & blank charges:** Cast numeric fields (`tenure`, `MonthlyCharges`, `TotalCharges`) cleanly and handled blank/whitespace `TotalCharges` strings (which typically occur on brand-new `tenure = 0` accounts) before aggregation.
+- **Standardized flags & categories:** Normalized binary/categorical fields (such as `Churn` flags, contract types, internet/add-on services, and payment methods) so cohort and segment groupings stay consistent across SQL and Power BI.
+- **Tenure & service groupings:** Grouped customer tenure into lifecycle buckets (such as first-year vs. multi-year cohorts) and summarized add-on coverage (online security and tech support) to isolate high-risk segments.
+- **Reporting view (`telco_powerbi`):** Prepared a clean analytical view/dataset via `telco_customer_churn.dbquery.ipynb` and `telco_powerbi.py` so Power BI reports against pre-shaped fields without heavy raw-table cleanup on every visual refresh.
 
-## How to run
+## Key Power BI DAX metrics
 
-1. Download the dataset from Kaggle and upload it to Databricks as `telco_churn`.
-2. Run the queries in `telco_customer_churn.dbquery.ipynb` (or `telco_powerbi.py`) to create the `telco_powerbi` view.
-3. Connect Power BI Desktop to the `telco_powerbi` view to explore the dashboard metrics.
+```dax
+Total Customers = COUNTROWS('telco_powerbi')
 
-## Tools
+Churned Customers =
+CALCULATE(
+    COUNTROWS('telco_powerbi'),
+    'telco_powerbi'[Churn] = "Yes"
+)
 
-Databricks SQL, Python, Power BI (DAX), GitHub
+Churn Rate % =
+DIVIDE(
+    [Churned Customers],
+    [Total Customers],
+    0
+)
+
+Monthly Revenue at Risk =
+CALCULATE(
+    SUM('telco_powerbi'[MonthlyCharges]),
+    'telco_powerbi'[Churn] = "Yes"
+)
+
+Avg Monthly Charges = AVERAGE('telco_powerbi'[MonthlyCharges])
+
+Total Charges (Cleaned) = SUM('telco_powerbi'[TotalCharges])
