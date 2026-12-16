@@ -8,7 +8,7 @@ Customers are leaving, and each one costs the company monthly revenue. This proj
 
 ## Dataset
 
-IBM Telco Customer Churn dataset (Kaggle): 7,043 customers with demographics, services, contract type, payment method, and a churn flag.
+IBM Telco Customer Churn dataset (Kaggle): 7,043 customers with demographics, services, contract type, payment method, and a churn flag.  
 Source: https://www.kaggle.com/datasets/blastchar/telco-customer-churn
 
 ## Key findings
@@ -20,18 +20,22 @@ Source: https://www.kaggle.com/datasets/blastchar/telco-customer-churn
 - **Fiber optic customers churn at 41.9%**, more than twice the rate of DSL customers (19.0%).
 - **Customers without online security or tech support churn at 49%**, compared with 9% for those who have them. Bundling these services is a retention offer worth testing.
 
+## Dashboard
+
+![Telco Customer Churn Dashboard](images/dashboard.png)
+
 ## Repository contents
 
-- `sql/` : SQL view and analysis queries (Databricks SQL)
-- `dashboard/Telco_Churn_Dashboard.pbix` : Power BI dashboard
-- `images/dashboard.png` : screenshot of the dashboard
+- `telco_customer_churn.dbquery.ipynb`: SQL analysis notebook and view creation queries (Databricks SQL)
+- `telco_powerbi.py`: Data preparation script for the Power BI view
+- `images/dashboard.png`: Screenshot of the Power BI dashboard
 
 ## How to run
 
 1. Download the dataset from Kaggle and upload it to Databricks as `telco_churn`.
-2. Run the queries in `sql/` to create the `telco_powerbi` view.
-3. Open `Telco_Churn_Dashboard.pbix` in Power BI Desktop and connect it to the view.
+2. Run the queries in `telco_customer_churn.dbquery.ipynb` (or `telco_powerbi.py`) to create the `telco_powerbi` view.
+3. Connect Power BI Desktop to the `telco_powerbi` view to explore the dashboard metrics.
 
 ## Tools
 
-Databricks SQL, Power BI (DAX), GitHub
+Databricks SQL, Python, Power BI (DAX), GitHub
